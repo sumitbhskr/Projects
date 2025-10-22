@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Quick Links · Home</title>
+  <meta name="description" content="Advanced starter page with search, quick links, responsive nav, dark mode, and keyboard shortcuts." />
+  <style>
+    :root{ --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4; --glass: rgba(255,255,255,0.04)}
+    [data-theme="light"]{ --bg:#f6f8fb; --card:#ffffff; --muted:#475569; --accent:#0b69ff; --glass: rgba(2,6,23,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;color:var(--muted);background:linear-gradient(180deg,var(--bg),#021022);}
+    a{color:inherit;text-decoration:none}
+
+    /* Header / Nav */
+    .site{max-width:1100px;margin:28px auto;padding:0 18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:8px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+    .nav-link:hover{background:var(--glass);color:var(--accent)}
+    .cta{background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;padding:8px 12px;border-radius:10px}
+    .mobile-btn{display:none}
+
+    /* Hero */
+    .hero{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:14px;backdrop-filter: blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center}
+    h1{margin:0;color:white;font-size:28px}
+    p.lead{margin:8px 0 0;color:var(--muted)}
+
+    /* Search */
+    .search-box{display:flex;gap:8px;margin-top:18px}
+    .search-input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white;outline:none}
+    .search-btn{padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+
+    /* Links grid */
+    .links{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;gap:12px;transition:transform .14s ease, box-shadow .14s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(2,6,23,0.6)}
+    .fav{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#0ea5a9,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .meta{display:flex;flex-direction:column}
+    .meta .title{color:white;font-weight:700}
+    .meta .desc{font-size:13px;margin-top:4px}
+
+    /* Footer */
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Utilities */
+    .controls{display:flex;gap:8px;align-items:center}
+    .icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .mobile-btn{display:inline-flex}
+    }
+
+    @media (max-width:420px){.logo{width:36px;height:36px}.hero{padding:18px}}
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">Q</div>
+        <div>
+          <div style="font-weight:800;color:white">QuickHub</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Your curated links & search</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a class="nav-link" href="#" onclick="document.getElementById('search').focus();return false">Search ( / )</a>
+        <a class="nav-link" href="#links">Links</a>
+        <a class="nav-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="cta" onclick="toggleTheme()" title="Toggle light / dark">Toggle Theme</button>
+      </nav>
+
+      <div class="controls">
+        <button class="icon-btn mobile-btn" aria-label="Open menu" onclick="openMobileMenu()">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading">Find anything. Open in one click.</h1>
+            <p class="lead">This advanced starter includes an inline search, responsive layout, keyboard shortcut and quick access cards to popular sites.</p>
+
+            <form id="searchForm" class="search-box" onsubmit="doSearch(event)">
+              <input id="search" class="search-input" type="search" placeholder="Search Google (press / to focus)" aria-label="Search" />
+              <button class="search-btn" type="submit">Search</button>
+            </form>
+
+            <div style="margin-top:14px;color:var(--muted);font-size:13px">Tip: Press <kbd>/</kbd> to focus the search box. Click any card to open in a new tab.</div>
+          </div>
+
+          <aside>
+            <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:10px">
+              <strong style="color:white">Quick actions</strong>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <a class="icon-btn" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a>
+                <a class="icon-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a class="icon-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="links" class="links" aria-label="Quick links">
+        <a class="card" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">G</div>
+          <div class="meta"><div class="title">Google</div><div class="desc">Search the web — google.com</div></div>
+        </a>
+
+        <a class="card" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">f</div>
+          <div class="meta"><div class="title">Facebook</div><div class="desc">Connect with friends</div></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">▶</div>
+          <div class="meta"><div class="title">YouTube</div><div class="desc">Videos & channels</div></div>
+        </a>
+
+        <a class="card" href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">t</div>
+          <div class="meta"><div class="title">Twitter / X</div><div class="desc">Latest posts</div></div>
+        </a>
+
+        <a class="card" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">in</div>
+          <div class="meta"><div class="title">LinkedIn</div><div class="desc">Professional networking</div></div>
+        </a>
+
+        <a class="card" href="https://www.github.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">GH</div>
+          <div class="meta"><div class="title">GitHub</div><div class="desc">Host code & projects</div></div>
+        </a>
+
+        <a class="card" href="https://mail.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">✉</div>
+          <div class="meta"><div class="title">Gmail</div><div class="desc">Email — mail.google.com</div></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="fav">▣</div>
+          <div class="meta"><div class="title">Google Drive</div><div class="desc">Files & cloud storage</div></div>
+        </a>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="padding:18px 0;color:var(--muted)">Made with ❤️ — Edit <code>advanced-website.html</code> to add or remove links. Press <kbd>/</kbd> to focus search.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic JS: search redirect, keyboard shortcut, mobile menu, theme toggle
+    const searchInput = document.getElementById('search');
+    const searchForm = document.getElementById('searchForm');
+
+    function doSearch(e){
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      const url = q ? `https://www.google.com/search?q=${encodeURIComponent(q)}` : 'https://www.google.com';
+      window.open(url, '_blank', 'noopener');
+    }
+
+    // Focus search with '/'
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === '/' && document.activeElement !== searchInput){
+        e.preventDefault(); searchInput.focus();
+      }
+      if(e.key === 'Escape') searchInput.blur();
+    });
+
+    // Theme toggle (persist in localStorage)
+    function toggleTheme(){
+      const root = document.body;
+      const current = root.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('site-theme', next);
+    }
+    (function(){
+      const saved = localStorage.getItem('site-theme');
+      if(saved) document.body.setAttribute('data-theme', saved);
+    })();
+
+    // Mobile: simple alert (placeholder for drawer)
+    function openMobileMenu(){
+      alert('Mobile menu: use desktop for full controls or expand this function to show a popup menu.');
+    }
+  </script>
+</body>
+</html>

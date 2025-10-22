@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: #ffcc00;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .weather-info {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        img {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        <input type="text" id="locationInput" placeholder="Enter city name">
+        <button id="getWeatherBtn">Get Weather</button>
+
+        <div class="weather-info" id="weatherInfo">
+            <!-- Weather details will appear here -->
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "bcb5f0c7848b4cd493d123956251010";
+
+        document.getElementById("getWeatherBtn").addEventListener("click", () => {
+            const location = document.getElementById("locationInput").value.trim();
+            if (location === "") {
+                alert("Please enter a location");
+                return;
+            }
+
+            fetch(`http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Location not found");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const weatherDiv = document.getElementById("weatherInfo");
+                    weatherDiv.innerHTML = `
+                    <h2>Weather in ${data.location.name}, ${data.location.country}</h2>
+                    <p>Temperature: ${data.current.temp_c}°C</p>
+                    <p>Condition: ${data.current.condition.text}</p>
+                    <img src="${data.current.condition.icon}" alt="weather icon">
+                `;
+                })
+                .catch(error => {
+                    document.getElementById("weatherInfo").innerHTML = `<p>${error.message}</p>`;
+                });
+        });
+    </script>
+</body>
+
+</html>

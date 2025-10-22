@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Links - Home</title>
+  <style>
+    :root{ --bg:#f6f8fb; --card:#ffffff; --accent:#0b69ff; --muted:#6b7280; }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg, #0b69ff 0%, #6ea8ff 100%); color:white; padding:28px 16px}
+    .container{max-width:900px; margin:28px auto; padding:0 16px}
+
+    h1{margin:0 0 6px; font-size:28px}
+    p.lead{margin:0; color:rgba(255,255,255,0.9)}
+
+    .card{background:var(--card); border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(15,23,42,0.08); margin-top:-30px}
+
+    .links{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:12px}
+    .link-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid #eef2ff; text-decoration:none;color:inherit; transition:transform .12s ease, box-shadow .12s ease}
+    .link-item:hover{transform:translateY(-4px); box-shadow:0 8px 24px rgba(11,105,255,0.08)}
+    .favicon{width:40px;height:40px;flex:0 0 40px;border-radius:8px;background:#f3f6ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .meta{display:flex;flex-direction:column}
+    .meta .title{font-weight:600}
+    .meta .desc{font-size:13px;color:var(--muted)}
+
+    footer{max-width:900px;margin:20px auto 60px;padding:0 16px;color:var(--muted);font-size:13px}
+
+    @media (max-width:420px){h1{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Quick Links</h1>
+      <p class="lead">A tiny starter page with a few useful links. Click any card to open the site in a new tab.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div style="margin-bottom:10px">
+        <strong>Favorites</strong>
+        <div style="font-size:13px;color:var(--muted); margin-top:6px">Open links in a new tab (safe: rel="noopener noreferrer")</div>
+      </div>
+
+      <div class="links">
+        <a class="link-item" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">G</div>
+          <div class="meta">
+            <div class="title">Google</div>
+            <div class="desc">Search the web — Google.com</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">f</div>
+          <div class="meta">
+            <div class="title">Facebook</div>
+            <div class="desc">Connect with friends — Facebook</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">▶</div>
+          <div class="meta">
+            <div class="title">YouTube</div>
+            <div class="desc">Watch videos and channels</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">t</div>
+          <div class="meta">
+            <div class="title">Twitter / X</div>
+            <div class="desc">Latest news and posts</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">in</div>
+          <div class="meta">
+            <div class="title">LinkedIn</div>
+            <div class="desc">Professional networking</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.github.com" target="_blank" rel="noopener noreferrer">
+          <div class="favicon">GH</div>
+          <div class="meta">
+            <div class="title">GitHub</div>
+            <div class="desc">Host code and projects</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">Made with ❤️ — Edit <code>basic-website.html</code> to change links or styling.</div>
+  </footer>
+</body>
+</html>
